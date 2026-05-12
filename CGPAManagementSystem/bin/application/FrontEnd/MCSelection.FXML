@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="application.Controller.MCSelectionController"
+      spacing="15"
+      style="-fx-padding:20; -fx-background-color:white;">
+
+    <Label text="Select MC Group" style="-fx-font-size:18; -fx-font-weight:bold;"/>
+
+    <VBox fx:id="MC_List_Box" spacing="10"/>
+
+    <Button text="Confirm"
+            onAction="#confirmSelection"
+            style="-fx-background-color:#045420; -fx-text-fill:white;"/>
+</VBox>

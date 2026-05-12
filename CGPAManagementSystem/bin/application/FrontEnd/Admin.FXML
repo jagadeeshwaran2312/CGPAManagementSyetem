@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.Controller.AdminFXMLController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="200.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #0f172a, #1e3a8a); -fx-padding:20;">
+
+            <Label style="-fx-text-fill: white; -fx-font-size:20; -fx-font-weight:bold;" text="Admin" />
+
+            <Button onAction="#Load_Dashboard_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Dashboard" />
+            <Button onAction="#Load_Course_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Courses" />
+            <Button onAction="#Load_Departments_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Departments" />
+         <Button layoutX="30.0" layoutY="165.0" onAction="#Load_Students_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Students" />
+            <Button onAction="#Load_Students_CGPA_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Students CGPA" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button alignment="CENTER" onAction="#Exit" prefHeight="26.0" prefWidth="110.0" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:10;" text="Exit">
+            <VBox.margin>
+               <Insets left="25.0" />
+            </VBox.margin></Button>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+      <StackPane prefHeight="700.0" prefWidth="1000.0">
+         <children>
+            <AnchorPane fx:id="Dashboard_Pane" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #f1f5f9;">
+               <children>
+                  <HBox layoutX="24.8" layoutY="56.0" prefHeight="150.0" prefWidth="960.0" spacing="35.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0">
+                     <children>
+                        <VBox prefHeight="150.0" prefWidth="210.0" spacing="10" style="-fx-background-color: lightgreen; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox />
+                              <HBox alignment="CENTER_LEFT" />
+                              <Label fx:id="Course_Label" alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="0">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="No of Courses">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="150.0" prefWidth="210.0" spacing="10" style="-fx-background-color: lightblue; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox />
+                              <HBox alignment="CENTER_LEFT" />
+                              <Label fx:id="Dept_Label" alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="0">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="No of Departments">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="240.0" layoutY="10.0" prefHeight="150.0" prefWidth="210.0" spacing="10" style="-fx-background-color: lightpink; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox />
+                              <HBox alignment="CENTER_LEFT" />
+                              <Label fx:id="Batch_Label" alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="0">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="No of Batches">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="471.0" layoutY="10.0" prefHeight="150.0" prefWidth="210.0" spacing="10" style="-fx-background-color: lightgrey; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox />
+                              <HBox alignment="CENTER_LEFT" />
+                              <Label fx:id="Student_Label" alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="0">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <Label alignment="CENTER" prefHeight="30.0" prefWidth="170.0" text="No of Students">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Label layoutX="25.0" layoutY="14.0" prefHeight="30.0" prefWidth="180.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Admin Dashboard" textFill="#584eae" />
+                  <VBox layoutX="14.0" layoutY="239.0" prefHeight="400.0" prefWidth="950.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Login Table" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button onAction="#Refresh_Login_Table" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="Refresh" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="Login_Table" prefHeight="600.0">
+                           <columns>
+                              <TableColumn fx:id="Login_Reg_No_Col" maxWidth="230.0" minWidth="230.0" prefWidth="230.0" text="Reg_No" />
+                              <TableColumn fx:id="Login_Stu_Name_Col" maxWidth="230.0" minWidth="230.0" prefWidth="230.0" text="Student Name" />
+                              <TableColumn fx:id="Login_Data_Col" maxWidth="230.0" minWidth="230.0" prefWidth="230.0" text="Login Date" />
+                              <TableColumn fx:id="Login_Time_Col" maxWidth="230.0" minWidth="230.0" prefWidth="230.0" text="Login Time" />
+                           </columns>
+                        </TableView>
+                        <HBox spacing="10" />
+                     </children>
+                  </VBox>
+                  <Label layoutX="25.0" layoutY="231.0" prefHeight="30.0" prefWidth="250.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Recently Loggged Users" textFill="#584eae" />
+                  <Button layoutX="919.0" layoutY="16.0" onAction="#setLabels" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="Refresh" />
+               </children></AnchorPane>
+            <AnchorPane fx:id="Courses_Pane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                  <VBox prefHeight="700.0" prefWidth="1000.0" style="-fx-padding: 25;">
+                     <children>
+                        <VBox prefWidth="950.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Courses" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#Load_AddCourseFXML" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="+ Add" />
+                                 </children>
+                              </HBox>
+                              <TableView fx:id="Course_Table" prefHeight="600.0">
+                                 <columns>
+                                    <TableColumn fx:id="Course_ID_Col" maxWidth="200.0" minWidth="200.0" prefWidth="200.0" text="Course ID" />
+                                    <TableColumn fx:id="Course_Name_Col" maxWidth="720.0" minWidth="720.0" prefWidth="720.0" text="Course Name" />
+                                 </columns>
+                              </TableView>
+                              <HBox spacing="10">
+                                 <children>
+                                    <Button onAction="#Delete_Course" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:8;" text="Delete" />
+                                    <Button onAction="#Clear_Course_Table_Selection" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="Departments_Pane" prefHeight="600.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                    <VBox prefHeight="700.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 25;">
+            
+                              <!-- TITLE -->
+                        <Label style="-fx-font-size:22; -fx-font-weight:bold;" text="Department Courses" />
+            
+                              <!-- TOP SECTION -->
+                        <HBox prefWidth="950.0" spacing="50.0">
+            
+                                  <!-- DEPARTMENTS CARD -->
+                            <VBox prefWidth="450.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+            
+                                      <HBox alignment="CENTER_LEFT">
+                                    <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Departments" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#Load_AddDepartmentFXML" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="+ Add" />
+                                </HBox>
+            
+                                      <TableView fx:id="Department_Table" prefHeight="200.0">
+                                    <columns>
+                                        <TableColumn fx:id="Dept_ID_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Department ID" />
+                                        <TableColumn fx:id="Dept_Name_Col" maxWidth="320.0" minWidth="320.0" prefWidth="320.0" text="Department Name" />
+                                    </columns>
+                                </TableView>
+            
+                                      <HBox spacing="10">
+                                    <Button onAction="#Delete_Department" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:8;" text="Delete" />
+                                    <Button onAction="#Clear_Dept_Table_Selection" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+                                </HBox>
+            
+                                  </VBox>
+            
+                                  <!-- BATCH CARD -->
+                            <VBox prefWidth="450.0" spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+            
+                                      <HBox alignment="CENTER_LEFT">
+                                    <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Batches" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#Load_AddBatchFXML" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="+ Add" />
+                                </HBox>
+            
+                                      <TableView fx:id="Batch_Table" prefHeight="200.0">
+                                    <columns>
+                                        <TableColumn fx:id="Batch_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Batch" />
+                                        <TableColumn fx:id="Batch_Dept_ID_Col" maxWidth="320.0" minWidth="320.0" prefWidth="320.0" text="Department ID" />
+                                    </columns>
+                                </TableView>
+                           <HBox spacing="10">
+                              <children>
+                                 <Button onAction="#Delete_Batch" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:8;" text="Delete" />
+                                 <Button onAction="#Clear_Batch_Table_Selection" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+                              </children>
+                           </HBox>
+            
+                                  </VBox>
+            
+                              </HBox>
+            
+                              <!-- FILTERS -->
+                        <HBox spacing="20">
+            
+                                  <VBox spacing="5">
+                                <Label text="Batch Year" />
+                           <ChoiceBox fx:id="Batch_Year_Choice_Box" prefWidth="200.0" />
+                            </VBox>
+            
+                                  <VBox spacing="5">
+                                <Label text="Department" />
+                           <ChoiceBox fx:id="Batch_Dept_ID_Choice_Box" prefWidth="200.0" />
+                            </VBox>
+            
+                              </HBox>
+            
+                                                   <!-- COURSE SECTION -->
+                        <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Course Types" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button onAction="#Load_AddCourseTypeFXML" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="+ Add" />
+                           </children>
+                        </HBox>
+            
+                                                       <TableView fx:id="Course_Type_Table" prefHeight="250.0">
+                                <columns>
+                                    <TableColumn fx:id="Course_Type_Col" maxWidth="200.0" minWidth="200.0" prefWidth="200.0" text="Course Type" />
+                                    <TableColumn fx:id="Type_Description_Col" maxWidth="500.0" minWidth="500.0" prefWidth="500.0" text=" Type Description" />
+                                    <TableColumn fx:id="CGPA_Consideration_Col" maxWidth="220.0" minWidth="220.0" prefWidth="220.0" text="CGPA Consideration" />
+                                </columns>
+                            </TableView>
+            
+                                                       <HBox spacing="10">
+                                <Button onAction="#Load_Course_Type_Table" prefWidth="50.0" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="Load" />
+                                <Button onAction="#Delete_Course_Type" prefWidth="55.0" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:8;" text="Delete" />
+                           <Button onAction="#Clear_Course_Type_Selection" prefWidth="50.0" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+                           <Region prefHeight="26.0" prefWidth="555.0" />
+                                <Button onAction="#Load_Dept_Courses" prefWidth="170.0" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="View Department Courses" />
+                            </HBox>
+            
+                                                   </VBox>
+            
+                          </VBox>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="Students_Pane" layoutX="10.0" layoutY="10.0" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                  <HBox spacing="20.0" />
+                  <VBox layoutX="14.0" layoutY="58.0" prefHeight="600.0" prefWidth="950.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);" AnchorPane.leftAnchor="25.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label prefWidth="110.0" style="-fx-font-size:16; -fx-font-weight:bold;" text="Student Table" />
+                              <Button onAction="#Load_Add_StudentFXML" prefWidth="100.0" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="Add Student">
+                                 <HBox.margin>
+                                    <Insets left="720.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <TableView fx:id="Student_Table" prefHeight="520.0">
+                           <columns>
+                              <TableColumn fx:id="Reg_No_Col" maxWidth="215.0" minWidth="215.0" prefWidth="215.0" text="Register Number" />
+                              <TableColumn fx:id="Stu_Name_Col" maxWidth="215.0" minWidth="215.0" prefWidth="215.0" text="Student Name" />
+                              <TableColumn fx:id="DOB_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="DOB" />
+                              <TableColumn fx:id="Stu_Dept_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Department" />
+                              <TableColumn fx:id="Stu_Batch_Col" maxWidth="70.0" minWidth="70.0" prefWidth="70.0" text="Batch" />
+                              <TableColumn fx:id="Stu_Gender_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Gender" />
+                              <TableColumn fx:id="Stu_Semester_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Semester" />
+                              <TableColumn fx:id="CGPA_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="CGPA" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+                  <Label layoutX="14.0" layoutY="14.0" prefHeight="30.0" prefWidth="140.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Students" textFill="#584eae" AnchorPane.leftAnchor="25.0" />
+               </children></AnchorPane>
+            <AnchorPane fx:id="Students_CGPA_Pane" layoutX="10.0" layoutY="10.0" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                  <VBox layoutX="25.0" layoutY="75.0" prefHeight="280.0" prefWidth="950.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Students Grades" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="Dept_Stu_Grades_Table" prefHeight="220.0">
+                           <columns>
+                              <TableColumn fx:id="Stu_Grade_Reg_No_Col" maxWidth="200.0" minWidth="200.0" prefWidth="200.0" text="Register Number" />
+                              <TableColumn fx:id="Dept_Stu_Name_Col" maxWidth="225.0" minWidth="225.0" prefWidth="225.0" text="Student Name" />
+                              <TableColumn fx:id="Dept_Course_ID_Col" prefWidth="75.0" text="Course ID" />
+                              <TableColumn fx:id="Dept_Course_Name_Col" maxWidth="250.0" minWidth="250.0" prefWidth="250.0" text="Course Name" />
+                              <TableColumn fx:id="Dept_Semester_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Semester" />
+                              <TableColumn fx:id="Dept_Credit_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Credit" />
+                              <TableColumn fx:id="Dept_Grade_Col" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" text="Grade" />
+                           </columns>
+                        </TableView>
+                        <Button onAction="#Clear_Student_Grade_Table_Selection" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+                     </children>
+                  </VBox>
+                  <VBox layoutX="25.0" layoutY="400.0" prefHeight="280.0" prefWidth="950.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label prefWidth="120.0" style="-fx-font-size:16; -fx-font-weight:bold;" text="Students CGPA" />
+                              <Button onAction="#Load_Student_CGPA_Table" prefWidth="110.0" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="Load CGPA">
+                                 <HBox.margin>
+                                    <Insets left="700.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <TableView fx:id="Student_CGPA_Table" prefHeight="220.0">
+                           <columns>
+                              <TableColumn fx:id="CGPA_Reg_No_Col" maxWidth="220.0" minWidth="220.0" prefWidth="220.0" text="Register Number" />
+                              <TableColumn fx:id="Stu_Sem_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Semester" />
+                              <TableColumn fx:id="Stu_GPA_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="GPA" />
+                              <TableColumn fx:id="Stu_CGPA_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="CGPA After Semester" />
+                              <TableColumn fx:id="Stu_TGP_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="Total Grade Points" />
+                              <TableColumn fx:id="Stu_TCP_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="Total Credit Points" />
+                           </columns>
+                        </TableView>
+                        <Button onAction="#Clear_Student_CGPA_Table_Selection" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+                     </children>
+                  </VBox>
+                  <HBox layoutX="25.0" layoutY="28.0" spacing="20.0">
+                     <children>
+                        <Label prefHeight="25.0" prefWidth="60.0" style="-fx-font-size:16; -fx-font-weight:bold;" text="Batch : " textFill="#584eae" />
+                        <ChoiceBox fx:id="Batch_Year_Choice_Box1" prefWidth="100.0" />
+                        <Label prefHeight="25.0" prefWidth="110.0" style="-fx-font-size:16; -fx-font-weight:bold;" text="Department : " textFill="#297119">
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                        </Label>
+                        <ChoiceBox fx:id="Batch_Dept_ID_Choice_Box1" prefWidth="100.0" />
+                        <Button onAction="#Load_Student_Grades_Tables" prefWidth="100.0" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="Load Grades">
+                           <HBox.margin>
+                              <Insets left="400.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children></AnchorPane>
+         </children>
+      </StackPane>
+    </center>
+
+</BorderPane>

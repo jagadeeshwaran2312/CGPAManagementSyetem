@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="380.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.Controller.AddDeptCourseFXMLController">
+   <children>
+      <VBox alignment="CENTER" layoutX="20.0" layoutY="65.0" spacing="20.0">
+         <children>
+            <Label prefHeight="30.0" prefWidth="120.0" text="Course ID :">
+               <font>
+                  <Font name="Calibri" size="18.0" />
+               </font>
+            </Label>
+            <Label prefHeight="30.0" prefWidth="120.0" text="Course Name : ">
+               <font>
+                  <Font name="Calibri" size="18.0" />
+               </font>
+            </Label>
+            <Label prefHeight="30.0" prefWidth="120.0" text="Course Type :">
+               <font>
+                  <Font name="Calibri" size="18.0" />
+               </font>
+            </Label>
+            <Label prefHeight="30.0" prefWidth="120.0" text="Semester :">
+               <font>
+                  <Font name="Calibri" size="18.0" />
+               </font>
+            </Label>
+            <Label prefHeight="30.0" prefWidth="120.0" text="Credit :">
+               <font>
+                  <Font name="Calibri" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+      <VBox layoutX="150.0" layoutY="65.0" spacing="20.0">
+         <children>
+            <TextField fx:id="Course_ID_Field" prefHeight="30.0" prefWidth="150.0" />
+            <TextField fx:id="Course_Name_Field" prefHeight="30.0" prefWidth="320.0" />
+            <ChoiceBox fx:id="CourseType_Choice_Box" prefHeight="30.0" prefWidth="150.0" />
+            <ChoiceBox fx:id="Semester_Choice_Box" prefHeight="30.0" prefWidth="60.0" />
+            <ChoiceBox fx:id="Credit_Choice_Box" prefHeight="30.0" prefWidth="60.0" />
+         </children>
+      </VBox>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="125.0" layoutY="14.0" prefHeight="30.0" prefWidth="250.0" text="Add New Course to Department">
+         <font>
+            <Font name="Calibri Bold" size="18.0" />
+         </font>
+      </Label>
+      <AnchorPane prefHeight="5.0" prefWidth="500.0" style="-fx-background-color: #005580;" />
+      <Button layoutX="80.0" layoutY="317.0" mnemonicParsing="false" onAction="#Clear" prefHeight="30.0" prefWidth="120.0" style="-fx-background-color: #005580; -fx-background-radius: 20;" text="Clear" textFill="WHITE">
+         <font>
+            <Font name="Calibri" size="14.0" />
+         </font>
+      </Button>
+      <Button layoutX="308.0" layoutY="317.0" mnemonicParsing="false" onAction="#Add_New_Dept_Course" prefHeight="30.0" prefWidth="120.0" style="-fx-background-color: #005580; -fx-background-radius: 20;" text="Add" textFill="WHITE">
+         <font>
+            <Font name="Calibri" size="14.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>

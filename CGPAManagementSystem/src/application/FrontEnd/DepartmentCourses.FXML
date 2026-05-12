@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="625.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.Controller.DepartmentCoursesFXMLController">
+   <children>
+      <VBox layoutX="25.0" layoutY="50.0" prefWidth="950.0" spacing="10" style="-fx-background-color:white; -fx-padding:15; -fx-background-radius:12; -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+         <children>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label style="-fx-font-size:16; -fx-font-weight:bold;" text="Department Courses">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin></Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#Add_New_Dept_Course" style="-fx-background-color:#2563eb; -fx-text-fill:white; -fx-background-radius:8;" text="+ Add" />
+               </children>
+            </HBox>
+            <TableView fx:id="Course_Table" prefHeight="450.0" prefWidth="900.0">
+               <columns>
+                  <TableColumn fx:id="Course_ID_Col" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" text="Course ID" />
+                  <TableColumn fx:id="Course_Name_Col" maxWidth="300.0" minWidth="300.0" prefWidth="300.0" text="Course Name" />
+                  <TableColumn fx:id="Course_Type_Col" maxWidth="80.0" minWidth="80.0" text="Course Type" />
+                  <TableColumn fx:id="Type_Descp_Col" maxWidth="200.0" minWidth="200.0" prefWidth="200.0" text="Type Description" />
+                  <TableColumn fx:id="CGPA_Con_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="CGPA Consideration" />
+                  <TableColumn fx:id="Semester_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Semester" />
+                  <TableColumn fx:id="Credit_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Credit" />
+               </columns>
+            </TableView>
+            <HBox spacing="10">
+               <children>
+                  <Button onAction="#Delete_Dept_Course" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:8;" text="Delete" />
+                  <Button onAction="#Clear_Dept_Course_Selection" style="-fx-background-color:#e2e8f0; -fx-background-radius:8;" text="Clear" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <HBox layoutX="643.0" layoutY="14.0" spacing="20.0">
+         <children>
+            <Label prefHeight="25.0" prefWidth="60.0" style="-fx-font-size:16; -fx-font-weight:bold;" text="Batch : " textFill="#584eae" />
+            <Label fx:id="Batch_Label" prefHeight="25.0" prefWidth="50.0" style="-fx-font-size: 16;" />
+            <Label prefHeight="25.0" prefWidth="110.0" style="-fx-font-size:16; -fx-font-weight:bold;" text="Department : " textFill="#297119">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="Dept_ID_Label" prefHeight="25.0" prefWidth="50.0" style="-fx-font-size: 16;" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

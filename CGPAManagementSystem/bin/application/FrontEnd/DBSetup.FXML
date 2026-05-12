@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="application.Controller.DBSetupController">
+
+    <children>
+
+        <VBox alignment="CENTER"
+              spacing="20.0"
+              prefWidth="400.0"
+              prefHeight="420.0"
+              layoutX="200.0"
+              layoutY="40.0"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 20;
+                     -fx-border-radius: 20;
+                     -fx-border-color: #dcdcdc;">
+
+            <padding>
+                <Insets top="30" right="40" bottom="30" left="40"/>
+            </padding>
+
+            <children>
+
+                <Label text="Database Setup">
+                    <font>
+                        <Font size="28"/>
+                    </font>
+                </Label>
+
+                <TextField fx:id="DBNameField"
+                           prefHeight="45"
+                           promptText="Database Name"
+                           style="-fx-background-radius: 10;
+                                  -fx-font-size: 15;" />
+
+                <TextField fx:id="UserField"
+                           prefHeight="45"
+                           promptText="MySQL Username"
+                           style="-fx-background-radius: 10;
+                                  -fx-font-size: 15;" />
+
+                <PasswordField fx:id="PassField"
+                               prefHeight="45"
+                               promptText="MySQL Password"
+                               style="-fx-background-radius: 10;
+                                      -fx-font-size: 15;" />
+
+                <Button text="Setup Database"
+                        prefWidth="250"
+                        prefHeight="45"
+                        onAction="#SetupDatabase"
+                        style="-fx-background-color: #2563eb;
+                               -fx-text-fill: white;
+                               -fx-font-size: 16;
+                               -fx-background-radius: 10;" />
+
+            </children>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

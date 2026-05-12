@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.Controller.StudentFXMLController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="200.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #0f172a, #1e3a8a); -fx-padding:20;">
+         <VBox prefHeight="60.0" prefWidth="450.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+            <children>
+               <Label alignment="CENTER" prefWidth="150.0" text="CGPA Management">
+                  <font>
+                     <Font name="System Bold" size="14.0" />
+                  </font>
+               </Label>
+               <HBox />
+               <Label alignment="CENTER" layoutX="25.0" layoutY="25.0" prefWidth="160.0" text="System">
+                  <font>
+                     <Font name="System Bold" size="14.0" />
+                  </font>
+               </Label>
+            </children>
+         </VBox>
+
+            <Label style="-fx-text-fill: white; -fx-font-size:20; -fx-font-weight:bold;" text="Student" />
+
+            <Button onAction="#Load_Home_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Home" />
+            <Button onAction="#Load_Course_Enrolled_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Courses" />
+            <Button onAction="#Load_GPA_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Calculate GPA" />
+            <Button onAction="#Load_Report_Pane" style="-fx-background-color: transparent; -fx-text-fill:white; -fx-font-size:14;" text="Generate Report" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button alignment="CENTER" onAction="#Exit" prefHeight="30.0" prefWidth="100.0" style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-background-radius:10;" text="Exit">
+            <font>
+               <Font size="14.0" />
+            </font>
+            <VBox.margin>
+               <Insets left="30.0" />
+            </VBox.margin></Button>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+      <StackPane prefHeight="700.0" prefWidth="1000.0">
+         <children>
+            <AnchorPane fx:id="Home_Pane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #f1f5f9;">
+               <children>
+                  <VBox prefHeight="700.0" prefWidth="1000.0" style="-fx-padding: 10;">
+                     <children>
+                        <VBox prefHeight="700.0" prefWidth="960.0" spacing="30.0" style="-fx-padding: 25;">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="200.0">
+                                 <children>
+                                    <Label prefWidth="180.0" style="-fx-text-fill: #4F46E5;" text="Student Basic Detials">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Button onAction="#Refresh_All" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Refresh">
+                                       <HBox.margin>
+                                          <Insets left="640.0" />
+                                       </HBox.margin>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                              <HBox prefHeight="250.0" prefWidth="960.0" spacing="30.0">
+                                 <children>
+                                    <VBox prefHeight="250.0" prefWidth="450.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                                       <children>
+                                          <Label text="Student Info">
+                                             <font>
+                                                <Font name="System Bold" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <HBox>
+                                             <children>
+                                                <VBox prefHeight="100.0" prefWidth="170.0" spacing="10.0">
+                                                   <children>
+                                                      <Label prefHeight="30.0" prefWidth="170.0" text="Name : ">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label prefHeight="30.0" prefWidth="170.0" text="Register Number :">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label prefHeight="30.0" prefWidth="170.0" text="Department :">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label layoutX="10.0" layoutY="92.0" prefHeight="30.0" prefWidth="170.0" text="D.O.B :">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                   </children>
+                                                </VBox>
+                                                <VBox prefWidth="250.0" spacing="10.0">
+                                                   <children>
+                                                      <TextField fx:id="Name_Field" prefHeight="30.0" />
+                                                      <TextField fx:id="Reg_No_Field" prefHeight="30.0" />
+                                                      <TextField fx:id="Dept_Field" prefHeight="30.0" />
+                                                      <TextField fx:id="DOB_Field" layoutX="10.0" layoutY="92.0" prefHeight="30.0" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT">
+                                             <children>
+                                                <Label prefHeight="30.0" prefWidth="170.0" text="Gender:">
+                                                   <HBox.margin>
+                                                      <Insets />
+                                                   </HBox.margin>
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                </Label>
+                                                <RadioButton fx:id="Male_Radio_Btn" contentDisplay="CENTER" text="Male" />
+                                                <RadioButton fx:id="Female_Radio_Btn" text="Female">
+                                                   <HBox.margin>
+                                                      <Insets left="10.0" />
+                                                   </HBox.margin>
+                                                </RadioButton>
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefHeight="200.0" prefWidth="450.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                                       <children>
+                                          <Label text="Academic Info">
+                                             <font>
+                                                <Font name="System Bold" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <HBox>
+                                             <children>
+                                                <VBox prefHeight="100.0" prefWidth="170.0" spacing="10.0">
+                                                   <children>
+                                                      <Label prefHeight="30.0" prefWidth="170.0" text="Batch :">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label prefHeight="30.0" prefWidth="170.0" text="Sem Completed : ">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label prefHeight="30.0" prefWidth="170.0" text="Backlogs :">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label layoutX="10.0" layoutY="92.0" prefHeight="30.0" prefWidth="170.0" text="CGPA :">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                      </Label>
+                                                   </children>
+                                                </VBox>
+                                                <VBox prefWidth="250.0" spacing="10.0">
+                                                   <children>
+                                                      <TextField fx:id="Batch_Field" prefHeight="30.0" prefWidth="174.0" />
+                                                      <TextField fx:id="Sem_Field" prefHeight="30.0" />
+                                                      <TextField fx:id="Backlogs_Field" prefHeight="30.0" />
+                                                      <TextField fx:id="CGPA_Field" layoutX="10.0" layoutY="92.0" prefHeight="30.0" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </HBox>
+                                          <Button onAction="#Load_Report_Pane" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Report">
+                                             <VBox.margin>
+                                                <Insets left="310.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                       </children>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <VBox prefHeight="300.0" prefWidth="720.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label text="Semester Performance">
+                                             <font>
+                                                <Font name="System Bold" size="14.0" />
+                                             </font>
+                                          </Label>
+                                          <Button onAction="#Load_CGPA_Table" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Load Data">
+                                             <HBox.margin>
+                                                <Insets left="640.0" />
+                                             </HBox.margin>
+                                          </Button>
+                                       </children>
+                                    </HBox>
+                                    <TableView fx:id="Student_CGPA_Table" prefHeight="250" prefWidth="100.0">
+                                       <columns>
+                                          <TableColumn fx:id="Stu_Semester_Col" maxWidth="180.0" minWidth="180.0" prefWidth="180.0" text="Semester" />
+                                          <TableColumn fx:id="Stu_GPA_Col" maxWidth="180.0" minWidth="180.0" prefWidth="180.0" text="GPA" />
+                                          <TableColumn fx:id="Stu_CGPA_Col" maxWidth="180.0" minWidth="180.0" prefWidth="180.0" text="CGPA After Semester" />
+                                          <TableColumn fx:id="Stu_Grade_Points_Col" maxWidth="180.0" minWidth="180.0" prefWidth="180.0" text="Total Grade Points" />
+                                          <TableColumn fx:id="Stu_Credits_Col" maxWidth="180.0" minWidth="180.0" prefWidth="180.0" text="Total Credits earned" />
+                                       </columns>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                    </TableView>
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="Course_Enrolled_Pane" prefHeight="600.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                    <VBox prefHeight="700.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 25;">
+                     <children>
+                        <VBox prefHeight="640.0" prefWidth="720.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="950.0" spacing="20.0">
+                                 <children>
+                                    <Label prefHeight="30.0" prefWidth="150.0" text="Courses Enrolled">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="10.0" layoutY="10.0" prefWidth="110.0" text="Select Semester : ">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="410.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <ChoiceBox fx:id="Semester_Choice_Box" prefWidth="80.0" />
+                                    <Button onAction="#Load_Enrolled_Courses" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Load Courses">
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                              <TableView fx:id="Courses_Enrolled_Table" prefHeight="550.0" prefWidth="350.0">
+                                 <columns>
+                                    <TableColumn fx:id="Enrolled_Course_ID_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="Course ID" />
+                                    <TableColumn fx:id="Enrolled_Course_Name_Col" maxWidth="270.0" minWidth="270.0" prefWidth="270.0" text="Course Name" />
+                                    <TableColumn fx:id="Enrolled_Course_Type_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="Course Type" />
+                                    <TableColumn fx:id="Enrolled_Semester_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="Semester" />
+                                    <TableColumn fx:id="Enrolled_Credit_Col" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" text="Credits" />
+                                    <TableColumn fx:id="Enrolled_Grade_Col" maxWidth="80.0" minWidth="80.0" text="Grade" />
+                                 </columns>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </children>
+            
+                          </VBox>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="GPA_Pane" layoutX="10.0" layoutY="10.0" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                  <VBox prefHeight="700.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 25;">
+                     <children>
+                        <VBox prefHeight="640.0" prefWidth="720.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="950.0" spacing="20.0">
+                                 <children>
+                                    <Label prefHeight="30.0" prefWidth="150.0" text="Grade Entries">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="10.0" layoutY="10.0" prefWidth="110.0" text="Select Semester : ">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="280.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <ChoiceBox fx:id="Grade_Sem_Choice_Box" prefWidth="80.0" />
+                                    <Button onAction="#Load_Courses_for_GPA" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Load Courses">
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </Button>
+                                    <Button layoutX="820.0" layoutY="12.0" onAction="#Save_All_Grades" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Save Grades" />
+                                 </children>
+                              </HBox>
+                              <ScrollPane prefHeight="550.0" prefWidth="950.0">
+                                 <content>
+                                    <VBox fx:id="Vbox_Grade" minWidth="200.0" prefHeight="200.0" prefWidth="918.0" />
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children></AnchorPane>
+            <AnchorPane fx:id="Report_Pane" layoutX="10.0" layoutY="10.0" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #f1f5f9;" visible="false">
+               <children>
+                  <VBox prefHeight="700.0" prefWidth="1000.0" spacing="20" style="-fx-padding: 25;">
+                     <children>
+                        <VBox prefHeight="650.0" prefWidth="950.0" spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08),10,0,0,4);">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="950.0" spacing="20.0">
+                                 <children>
+                                    <Label prefHeight="30.0" prefWidth="150.0" text="GPA Report">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="10.0" layoutY="10.0" prefWidth="110.0" text="Select Semester : ">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="410.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <ChoiceBox fx:id="Report_Semester_Choice_Box" prefWidth="80.0" />
+                                    <Button onAction="#Generate_Report" prefWidth="110.0" style="-fx-background-color:#4F46E5; -fx-text-fill:white; -fx-background-radius:8;" text="Generate Report">
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                              <TableView fx:id="CGPA_Table" prefHeight="450.0" prefWidth="350.0">
+                                 <columns>
+                                    <TableColumn fx:id="CGPA_Sem_Col" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Semester" />
+                                    <TableColumn fx:id="CGPA_Course_ID_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="Course ID" />
+                                    <TableColumn fx:id="CGPA_Course_Name_Col" maxWidth="260.0" minWidth="260.0" prefWidth="260.0" text="Course Name" />
+                                    <TableColumn fx:id="CGPA_Grade_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="Letter Grade" />
+                                    <TableColumn fx:id="CGPA_Credits_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="Credits" />
+                                    <TableColumn fx:id="CGPA_GP_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="Grade Point" />
+                                    <TableColumn fx:id="CGPA_GP_ER_Col" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" text="Grade Points Earned" />
+                                 </columns>
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                              </TableView>
+                              <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="950.0" spacing="20.0">
+                                 <children>
+                                    <Label layoutX="10.0" layoutY="10.0" prefHeight="30.0" prefWidth="140.0" text="Total Credits :">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </Label>
+                                    <Label fx:id="CGPA_Tot_Credits_Label" prefHeight="30.0" prefWidth="60.0">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="10.0" layoutY="15.0" prefHeight="30.0" prefWidth="140.0" text="Total credits Earned : ">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="460.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <Label fx:id="CGPA_Tot_Creditd_Er_Label" layoutX="140.0" layoutY="10.0" prefHeight="30.0" prefWidth="60.0">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" layoutX="25.0" layoutY="527.0" prefHeight="30.0" prefWidth="950.0" spacing="20.0">
+                                 <children>
+                                    <Label layoutX="10.0" layoutY="10.0" prefHeight="30.0" prefWidth="140.0" text="Total Grade Points :">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </Label>
+                                    <Label fx:id="CGPA_TGP_Label" prefHeight="30.0" prefWidth="60.0">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label layoutX="10.0" layoutY="15.0" prefHeight="30.0" prefWidth="140.0" text="GPA :">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="460.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <Label fx:id="GPA_Label" layoutX="140.0" layoutY="10.0" prefHeight="30.0" prefWidth="60.0">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" layoutX="25.0" layoutY="568.0" prefHeight="30.0" prefWidth="950.0" spacing="20.0">
+                                 <children>
+                                    <Label prefHeight="30.0" prefWidth="150.0" text="CGPA :">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="345.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <Label fx:id="CGPA_Label" prefHeight="30.0" prefWidth="60.0" textFill="#00891b">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children></AnchorPane>
+         </children>
+      </StackPane>
+    </center>
+
+</BorderPane>
